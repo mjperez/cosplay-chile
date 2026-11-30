@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""Arregla el despliegue de Cosplay Chile en Render, de punta a punta.
+"""Configura el despliegue de Cosplay Chile en Render, de punta a punta.
 
 Hace, en orden:
   1. Localiza el servicio `cosplay-chile-api` por nombre.
   2. Lee TODAS sus variables actuales (el PUT de Render reemplaza, no fusiona).
-  3. Escribe las variables del stack nuevo conservando las demás.
+  3. Escribe las variables de la configuración definida en render.yaml conservando las demás.
   4. Dispara un deploy con caché limpia y espera a que quede `live`.
   5. Verifica /api/salud, /api/inicio y el número de rutas; imprime las 4 cifras.
 
 Uso:
     export RENDER_API_KEY='rnd_...'
     export DATABASE_URL='postgresql+asyncpg://...'
-    python3 scripts/arreglar_render.py
+    python3 scripts/configurar_render.py
 
     # sin tocar nada, solo diagnosticar:
-    python3 scripts/arreglar_render.py --solo-verificar
+    python3 scripts/configurar_render.py --solo-verificar
     # ver qué cambiaría, sin aplicar:
-    python3 scripts/arreglar_render.py --dry-run
+    python3 scripts/configurar_render.py --dry-run
     # leer credenciales de un archivo KEY=VALUE:
-    python3 scripts/arreglar_render.py --env-file /ruta/a/render.env
+    python3 scripts/configurar_render.py --env-file /ruta/a/render.env
 
 Los secretos nunca se imprimen ni se escriben en el repositorio.
 
@@ -50,9 +50,9 @@ VARIABLES_NUEVAS = {
     "MEDIA_DIR": "/tmp/cosplay-media",
 }
 
-# El prefijo regenera los 12 SVG del seed ANTES de migrar: con MEDIA_DIR en
-# disco efímero, un reinicio borra /media/seed/*.svg y el seed idempotente ya
-# no los volvía a escribir (CORRECCIONES_ES3.md §10).
+# El prefijo regenera los 12 SVG del seed antes de migrar: MEDIA_DIR está en
+# disco efímero, por lo que un reinicio borra /media/seed/*.svg y el seed
+# idempotente no vuelve a escribirlos.
 START_COMMAND = (
     'python -c "from app.core.config import get_settings; from app.seed.imagenes import generar_todas; '
     'generar_todas(get_settings().media_path)" && '

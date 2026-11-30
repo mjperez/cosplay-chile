@@ -52,7 +52,7 @@ async def test_publicar_tutorial_y_cola_editorial(client, db, tmp_path, auth_usu
     categorias = (await client.get("/api/categorias")).json()
     categoria = next(c for c in categorias if c["slug"] == "confeccion")
     r = await client.post("/api/contenidos", headers=auth_usuario, json={
-        "tipo": "GUIA", "titulo": "Guía de prueba ES3", "descripcion": "Aprende a hacer una armadura",
+        "tipo": "GUIA", "titulo": "Guía de prueba", "descripcion": "Aprende a hacer una armadura",
         "nivel": "PRINCIPIANTE", "categoria_id": categoria["id"],
         "pasos": ["Medir", "Cortar", "Pintar"], "materiales": ["Goma EVA", "Pintura"]})
     assert r.status_code == 201, r.text
@@ -90,7 +90,7 @@ async def test_moderacion_de_cuentas_desafios_y_auditoria(client, db, admin, aut
     mes = date.today().month % 12 + 1
     anio = date.today().year + (1 if mes == 1 else 0)
     r = await client.post("/api/moderacion/desafios", headers=cabeceras, json={
-        "titulo": "Desafío de prueba ES3", "descripcion": "Comparte tu mejor propuesta",
+        "titulo": "Desafío de prueba", "descripcion": "Comparte tu mejor propuesta",
         "mes": mes, "anio": anio})
     assert r.status_code == 201 and r.json()["abierto"] is True
     desafio_id = r.json()["id"]

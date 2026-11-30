@@ -45,9 +45,7 @@ services:
     plan: free
     branch: main
     autoDeploy: true
-    # El ajuste de imágenes para móvil (≤640px) vive al final de src/index.css,
-    # ya versionado en main. El parche temporal por buildCommand (ver
-    # DIAGNOSTICO_RENDER.md §7) se retiró al pushear el código.
+    # El ajuste de imágenes para móvil (≤640px) vive al final de src/index.css.
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     envVars:

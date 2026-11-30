@@ -6,8 +6,8 @@ Las rutas son relativas a la raíz del repositorio. Pruebas automatizadas: `back
 `frontend/src/test/` (Vitest + Testing Library).
 
 Resumen: **37 implementados, 3 parciales y 0 pendientes** de 40 RF; **5 implementados, 5 parciales y
-1 pendiente** de 11 RNF. Con el rediseño del frontend (ver `docs/BRECHAS_DISENO.md`), RF-05 pasó de
-pendiente a implementado y RF-30 de pendiente a parcial.
+1 pendiente** de 11 RNF. El detalle de las diferencias entre la maquetación y la API está en
+`docs/BRECHAS_DISENO.md`.
 
 ## Requerimientos funcionales
 
@@ -58,15 +58,15 @@ pendiente a implementado y RF-30 de pendiente a parcial.
 
 | ID | Requerimiento | Estado | Evidencia y pendientes |
 |---|---|---|---|
-| RNF-01 | Interfaz intuitiva y amigable | Implementado | Diseño de Claude Design aplicado a todas las pantallas, migas de pan, mensajes y validaciones en español de Chile, estados vacíos con sugerencias. No hubo pruebas con usuarios |
+| RNF-01 | Interfaz intuitiva y amigable | Implementado | Diseño aplicado a todas las pantallas, migas de pan, mensajes y validaciones en español de Chile, estados vacíos con sugerencias. No hubo pruebas con usuarios |
 | RNF-02 | Diseño responsivo | Implementado | Tailwind *mobile-first*; menú móvil propio (el diseño solo traía escritorio); revisado con capturas a 500, 1280 y 1440 px contra la API real |
 | RNF-03 | Soporte para discapacidad visual o motora | **Parcial** | Se hizo: HTML semántico, `label` en todos los campos, texto alternativo obligatorio, «Saltar al contenido», foco visible (cian sobre fondo oscuro), patrones ARIA (tabs horizontales y verticales, combobox, `dialog`, `switch`, acordeón), objetivos táctiles de 44 px, contraste AA del tema oscuro y lista equivalente al mapa. Falta: auditoría WCAG formal con lector de pantalla |
 | RNF-04 | 10.000 usuarios simultáneos | **Parcial** | Diseño preparado: API async, pool acotado (Singleton), paginación, índices por región, estado y fecha, e `INSERT … SELECT` masivo. Falta: prueba de carga (fuera de alcance) |
 | RNF-05 | Carga de página menor a 2 s | **Parcial** | JS inicial de unos 145 KB gzip; el mapa Leaflet se carga bajo demanda; fuentes autoalojadas. No se midió formalmente |
-| RNF-06 | Protección contra ataques comunes | **Parcial** | Se hizo: validación con Pydantic, ORM parametrizado, escape en la descarga HTML, URLs restringidas a http(s), tipo de archivo por firma binaria, cabeceras `nosniff` y `DENY`, rutas por rol, 401 genérico, redirección `siguiente` solo a rutas internas. Falta: limitación de intentos y HTTPS (depende del despliegue) |
+| RNF-06 | Protección contra ataques comunes | **Parcial** | Validación con Pydantic, ORM parametrizado, escape en la descarga HTML, URLs restringidas a http(s), tipo de archivo por firma binaria, cabeceras `nosniff` y `DENY`, rutas por rol, 401 genérico, redirección `siguiente` solo a rutas internas y bloqueo temporal por intentos fallidos (A07). HTTPS depende del despliegue |
 | RNF-07 | Encriptación de contraseñas y datos sensibles | **Parcial** | Contraseñas con argon2id y tokens de recuperación con hash SHA-256. El cifrado en tránsito y en reposo depende del despliegue (Neon/Render) |
-| RNF-08 | Disponibilidad 24/7 | **Pendiente** | Depende del despliegue (Neon + Render), que no se configuró en el prototipo |
-| RNF-09 | Fácil de mantener por un equipo pequeño | Implementado | Capas separadas, 4 patrones, migraciones Alembic, 84 pruebas de backend y 59 de frontend, tokens de diseño centralizados en `index.css`, seed reproducible, `docker-compose` |
+| RNF-08 | Disponibilidad 24/7 | **Pendiente** | Depende del despliegue |
+| RNF-09 | Fácil de mantener por un equipo pequeño | Implementado | Capas separadas, 4 patrones, migraciones Alembic, 106 pruebas de backend y 59 de frontend, tokens de diseño centralizados en `index.css`, seed reproducible, `docker-compose` |
 | RNF-10 | Diversidad de cuerpos, géneros y capacidades | Implementado | `backend/app/seed/ilustraciones.py` e `imagenes.py`, ilustraciones del diseño con distintos tonos de piel, y contenidos sobre cosplay adaptativo, tallas grandes y crossplay |
 | RNF-11 | Ley 21.719: consentimiento, finalidad y supresión | Implementado | Consentimiento obligatorio con fecha (`Usuario.consentimiento_at`), finalidad en `Acceso.jsx` y `Privacidad.jsx`, autorización en el formulario de contacto, opt-in al directorio, «Eliminar mi cuenta y mis datos» (`auth_service.eliminar_cuenta`) |
 

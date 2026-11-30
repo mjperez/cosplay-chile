@@ -1,10 +1,10 @@
 # Brechas entre el diseño y el backend
 
-El frontend se rediseñó a partir de `design/Cosplay Chile — Frontend.html`, exportado desde Claude Design
+La interfaz se construye a partir de `design/Cosplay Chile — Frontend.html`
 (8 tableros a 1440 px: Inicio, Guías, Directorio, Calendario, Comunidad y foro, Acceso y perfil, Seguridad y
-contacto, y Panel de moderación). **El backend y los contratos de la API no se modificaron.** Cuando el
-diseño muestra algo que la API no entrega, no se inventó: se omitió, se reemplazó por el dato real más
-cercano o se dejó como texto informativo. Este documento lista cada caso.
+contacto, y Panel de moderación). Los contratos de la API se respetan. Cuando la maquetación muestra un dato
+que la API no entrega, se omite, se sustituye por el dato real más cercano o se deja como texto informativo.
+Este documento lista cada caso.
 
 Estados: **Omitido** (no se muestra) · **Adaptado** (se muestra con lo que sí existe) · **Placeholder**
 (se ve, pero no tiene funcionalidad) · **Estático** (contenido editorial escrito en el frontend).

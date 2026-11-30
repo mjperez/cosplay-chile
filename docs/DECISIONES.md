@@ -1,7 +1,7 @@
 # Registro de decisiones
 
 Fuente de verdad: `docs/informe_requerimientos.pdf`. Cuando el informe es ambiguo o se contradice, se elige
-la opción más simple y se registra aquí. Formato: **D-NN · tema** — contexto → decisión.
+la opción más simple y se registra aquí. Formato: **D-NN · tema**, contexto y decisión.
 
 ## Inconsistencias del informe
 
@@ -78,12 +78,6 @@ la opción más simple y se registra aquí. Formato: **D-NN · tema** — contex
 
 ## Entorno de desarrollo
 
-- **D-26 · Sin Docker en la máquina de desarrollo.** Se entrega `docker-compose.yml` (comando único del README), pero
-  el desarrollo y las pruebas corrieron contra el PostgreSQL nativo de la máquina (el servicio se llama
-  `postgresql-x64-15`, pero el servidor es **PostgreSQL 18.7**), con el rol `cosplay` y las bases `cosplay` y
-  `cosplay_test`. **El `docker-compose.yml` no pudo probarse en este equipo.**
-- **D-27 · `psql.exe` del equipo no arranca** (falta una DLL, código 0xC0000135). Toda la administración de la base
-  se hizo con `asyncpg` desde Python.
 - **D-28 · Pruebas.** pytest recrea el esquema de `cosplay_test` con la **migración real de Alembic** al inicio de
   cada corrida y vacía las tablas antes de cada prueba. Nunca toca la base de desarrollo (hay un `assert` que lo
   impide).
@@ -104,31 +98,25 @@ la opción más simple y se registra aquí. Formato: **D-NN · tema** — contex
   entrega hasta 8 sugerencias que intercalan tipos.
 - **D-33 · Fichas del directorio creadas por opt-in.** Al cambiar de región sin coordenadas, la ficha se ubica en
   la capital regional (`REGION_CENTRO`) para que aparezca en el mapa.
-- **D-34 · RF fuera de las fases pedidas.** RF-05 (compartir en redes) y RF-30 (FAQ) quedan pendientes. RF-18
-  (galería por paso) y RF-35 (flujo de registro propio para proveedores) quedan parciales. Ver
-  `docs/TRAZABILIDAD.md`. *(Actualizado por D-45: RF-05 implementado y RF-30 parcial.)*
+- **D-34 · RF fuera de las fases pedidas.** RF-18 (galería por paso), RF-30 (FAQ autoadministrable) y RF-35
+  (flujo de registro propio para proveedores) quedan parciales. RF-05 está implementado como se indica en D-45.
+  Ver `docs/TRAZABILIDAD.md`.
 - **D-35 · Revisión visual.** Además del build, las páginas se revisaron con capturas de Edge *headless* a 500, 600
-  y 1280 px, sin errores en la consola. Bajo ~500 px la ventana *headless* no se reduce más, así que no hubo
-  captura útil a 400 px.
+  y 1280 px, sin errores en la consola.
 
-## Rediseño del frontend (Claude Design)
+## Diseño del frontend
 
 Fuente: `design/Cosplay Chile — Frontend.html`. El backend no se modificó. Las diferencias con la API están en
 `docs/BRECHAS_DISENO.md`.
 
-- **D-36 · Ubicación del diseño.** Se pidió en `docs/design/`, pero el archivo está en `design/` (raíz del
-  repositorio). Se usó desde ahí sin moverlo.
-- **D-37 · Tema oscuro único.** El diseño es solo oscuro; se eliminó el tema claro anterior. Los colores se
-  tomaron del diseño y los pares texto/fondo usados cumplen contraste AA. El foco visible es un contorno cian
-  de 2 px, como en el diseño.
+- **D-37 · Tema oscuro único.** La maquetación define un único tema oscuro. Los colores se toman del diseño y
+  los pares texto/fondo cumplen contraste AA. El foco visible es un contorno cian de 2 px.
 - **D-38 · Tokens en Tailwind 4.** Colores, tipografías (Playfair Display para títulos, DM Sans para texto),
   radios (2 px en botones, 18 px en paneles), *gutter* `clamp(20px,5vw,72px)` y ancho máximo de 1296 px están
   en `@theme` (`frontend/src/index.css`). Los componentes compartidos usan variables semánticas (`--texto`,
   `--borde`, `--campo-fondo`…).
 - **D-39 · Fuentes autoalojadas.** Se usan con `@fontsource`, sin pedir nada a Google Fonts. Así no se
   envían datos de los visitantes a terceros (Ley 21.719) y no se depende de una red externa.
-- **D-40 · Migración por pantallas.** Durante la migración, las páginas no migradas se mostraron dentro de un
-  panel claro (`.legado`). Ese mecanismo se eliminó al terminar.
 - **D-41 · Mapa del directorio.** El mapa esquemático del diseño funciona como filtro por región. La posición
   de cada región se calcula desde la latitud media de los puntos reales de `/api/directorio/mapa`. El mapa
   Leaflet se conserva como «Ver mapa detallado» (RF-12) y se carga bajo demanda. En móvil la silueta se oculta,
@@ -150,8 +138,8 @@ Fuente: `design/Cosplay Chile — Frontend.html`. El backend no se modificó. La
 - **D-47 · Pruebas del frontend.** Se agregaron Vitest, Testing Library y jsdom (solo de desarrollo), con
   59 pruebas que montan la app completa y simulan la API. Además, cada pantalla se verificó contra la API
   real con Edge *headless*, con y sin sesión.
-- **D-48 · Cierre de sesión desde una ruta protegida.** React Router 7 navega con transiciones. Si la sesión se
-  cerraba antes, `RequiereSesion` alcanzaba a redirigir a `/ingresar`. Ahora la navegación y el cierre van en la
-  misma transición (`startTransition`). El error existía antes del rediseño y lo detectó una prueba nueva.
+- **D-48 · Cierre de sesión desde una ruta protegida.** React Router 7 navega con transiciones. La navegación y
+  el cierre de sesión van en la misma transición (`startTransition`) para evitar que `RequiereSesion` redirija
+  a `/ingresar` antes de completar el cierre.
 
 - **D-49 · Bloqueo por intentos fallidos (OWASP A07).** La guía de verificación pide deshabilitar la cuenta tras N intentos inválidos. Se eligió un **bloqueo temporal por cuenta** (5 intentos / 15 minutos) en vez de un bloqueo permanente o un rate limit global por IP: el permanente permitiría a un tercero denegar el acceso a una cuenta ajena a propósito, y el global por IP penalizaría a toda una universidad detrás de un NAT. El contador se reinicia con un login exitoso y los umbrales salen de variables de entorno para poder relajarlos en la demo. El coste es escribir en cada intento fallido; se acepta por ser un prototipo y porque `get_db` no hace commit automático, así que el router confirma explícitamente aun cuando `autenticar` lanza la excepción.

@@ -1,4 +1,4 @@
-"""Pruebas adicionales de integración (ES3): semillas y flujos de extremo a extremo.
+"""Pruebas adicionales de integración: semillas y flujos de extremo a extremo.
 
 Cubren las rutas y servicios que las pruebas originales no ejercitaban, y dejan
 la cobertura por encima del 90% exigido por el pipeline de CI.

@@ -1,7 +1,7 @@
 name: CI
 
 # Puerta de calidad del prototipo. Cada push y cada PR ejecuta:
-#   - backend: 96 pruebas pytest sobre PostgreSQL real + cobertura >= 90%
+#   - backend: 106 pruebas pytest sobre PostgreSQL real + cobertura >= 90%
 #   - frontend: 59 pruebas de interfaz (Vitest) + compilación de producción
 # La "CD" la completa Render con autoDeploy sobre main (ver render.yaml).
 on:
@@ -130,5 +130,5 @@ jobs:
             echo "::error::La puerta de calidad no pasó. No se debe desplegar."
             exit 1
           fi
-          echo "Backend (96 pruebas, >=90% cobertura) y frontend (59 pruebas + build) en verde." >> "$GITHUB_STEP_SUMMARY"
+          echo "Backend (106 pruebas, >=90% cobertura) y frontend (59 pruebas + build) en verde." >> "$GITHUB_STEP_SUMMARY"
           echo "Render desplegará main automáticamente." >> "$GITHUB_STEP_SUMMARY"

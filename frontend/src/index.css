@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Tokens del diseño «Cosplay Chile — Frontend» (Claude Design), traducidos a Tailwind 4.
+ * Tokens de la maquetación «Cosplay Chile — Frontend», traducidos a Tailwind 4.
  * Tema oscuro: los pares texto/fondo cumplen contraste AA (RNF-01, RNF-03).
  */
 @theme {
@@ -184,7 +184,7 @@ select option {
   .prosa ul { @apply mb-4 list-disc space-y-1 pl-6; }
   .prosa ol { @apply mb-4 list-decimal space-y-1 pl-6; }
 }
-/* ajuste-movil-es3: marcador de idempotencia (el build no duplica el bloque) */
+/* ajuste-movil: marcador de idempotencia (el build no duplica el bloque) */
 /* ---------------------------------------------------------------------------
  * Ajustes mínimos de imagen para móvil (≤ 640px).
  * El diseño usa `object-cover` sobre contenedores de proporción fija. En

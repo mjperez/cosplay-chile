@@ -2,7 +2,7 @@
 
 Trazabilidad entre los requerimientos, el código que los implementa y las pruebas que los verifican. La fuente de los identificadores RF/RNF es `docs/informe_requerimientos.pdf`; el detalle de cada requerimiento está en `docs/TRAZABILIDAD.md`.
 
-**96 pruebas de backend** (`pytest`, PostgreSQL de prueba, esquema creado por la migración real de Alembic, tablas vaciadas antes de cada caso) y **59 pruebas de interfaz** (Vitest + Testing Library, API simulada). Cobertura real del backend: **97%** con el núcleo `sysmon` de coverage.
+**106 pruebas de backend** (`pytest`, PostgreSQL de prueba, esquema creado por la migración real de Alembic, tablas vaciadas antes de cada caso) y **59 pruebas de interfaz** (Vitest + Testing Library, API simulada). Cobertura real del backend: **97%** con el núcleo `sysmon` de coverage.
 
 | Ámbito | Pruebas | Archivo |
 |---|---:|---|
@@ -14,11 +14,10 @@ Trazabilidad entre los requerimientos, el código que los implementa y las prueb
 | Búsqueda global y portada | 6 | `test_busqueda_inicio.py` |
 | Observer y bitácora | 7 | `test_observer.py` |
 | Singleton, Adapter y patrones base | 8 | `test_patrones_base.py` |
-| **Semillas y flujos adicionales (ES3)** | **7** | `test_cobertura_extra.py` |
-| **Entrypoint, moderación, avisos y búsqueda (ES3)** | **5** | `test_cobertura_final.py` |
-| **Total backend** | **96** | |
-
-Las 12 pruebas marcadas como ES3 son las añadidas durante la integración para cubrir semillas, favoritos, reportes, contacto, recuperación, eventos sugeridos, perfil, cola editorial, moderación de cuentas y desafíos, avisos internos y búsqueda.
+| Semillas y flujos adicionales | 7 | `test_cobertura_extra.py` |
+| Entrypoint, moderación, avisos y búsqueda | 5 | `test_cobertura_final.py` |
+| Calidad no funcional y controles OWASP | 7 | `test_calidad_no_funcional.py` |
+| **Total backend** | **106** | |
 
 ## Casos por requerimiento
 
@@ -48,8 +47,8 @@ Las 12 pruebas marcadas como ES3 son las añadidas durante la integración para 
 | RF-39 | Seguridad en eventos (contenido editorial) | `seguridad.test.jsx` | ✅ |
 | RF-40 | Contacto público y atención por administración | `test_contacto_publico_y_atencion_por_admin`, `seguridad.test.jsx` | ✅ |
 | RNF-01 a RNF-03 | Diseño, responsividad y accesibilidad | 59 pruebas de interfaz + `docs/BRECHAS_DISENO.md` | ✅ / Parcial |
-| RNF-04 a RNF-05 | Arquitectura async y paginación; sin prueba de carga formal | `test_patrones_base.py` | Parcial |
-| RNF-06 a RNF-07 | Validación, URLs seguras, argon2, hash de recuperación, cabeceras | `test_auth.py`, `test_patrones_base.py` | ✅ / Parcial |
+| RNF-04 a RNF-05 | Arquitectura async, paginación y smoke de rendimiento; sin prueba de carga formal | `test_patrones_base.py`, `test_calidad_no_funcional.py` | ✅ / Parcial |
+| RNF-06 a RNF-07 | Validación, URLs seguras, argon2, hash de recuperación, cabeceras, token manipulado y entradas hostiles | `test_auth.py`, `test_patrones_base.py`, `test_calidad_no_funcional.py` | ✅ |
 | RNF-08 | Disponibilidad 24/7 (depende del despliegue) | — | Parcial |
 | RNF-09 | Mantenibilidad: capas, patrones, CI, cobertura | `.github/workflows/ci.yml` | ✅ |
 | RNF-10 | Ilustraciones propias y diversidad | `test_semilla_completa_carga_datos_y_ilustraciones` | ✅ |
@@ -60,13 +59,13 @@ Las 12 pruebas marcadas como ES3 son las añadidas durante la integración para 
 
 | Tipo | Evidencia |
 |---|---|
-| Unitarias | 96 pruebas pytest; cobertura 97% (>80% exigido) |
+| Unitarias | 106 pruebas pytest; cobertura 97% (>80% exigido) |
 | Integración | `httpx.ASGITransport` sobre la app real, migración Alembic y PostgreSQL: todas las pruebas de router |
 | Sistema / extremo a extremo | Recorrido reproducible en `scripts/recorrido_http.py` (**40/40**) + 59 pruebas que montan la aplicación completa |
-| Autenticación | 20 pruebas de `test_auth.py`, incluidas suspensión, recuperación y contraseña débil |
-| Autorización | Rutas de administración con 401/403 en `test_comunidad_moderacion.py` y pruebas adicionales |
-| Penetración (OWASP ZAP) | **Pendiente**: no se ejecutó ZAP; los controles A01/A02/A03 se verifican con pruebas unitarias y de integración |
-| Rendimiento | **Pendiente**: sin prueba de carga; la arquitectura async y la paginación están preparadas |
+| Autenticación | 20 pruebas de `test_auth.py`, incluidas suspensión, recuperación y contraseña débil; token manipulado en `test_calidad_no_funcional.py` |
+| Autorización | Rutas de administración con 401/403 en `test_comunidad_moderacion.py` y prueba de escalación de privilegios en `test_calidad_no_funcional.py` |
+| Penetración (OWASP ZAP) | Baseline pasivo (0 FAIL) y escaneo activo autenticado de la API con roles admin y usuario (86 URL importadas, 0 FAIL) y del frontend (0 FAIL). El despliegue fija nginx 1.30.8, desactiva `server_tokens` y configura cabeceras de seguridad; el rescaneo dejó 2 WARN. Evidencia en `docs/evidencia_zap/`. Además, 7 pruebas verifican cabeceras, token manipulado, entradas SQL/XSS y escalación (A01/A02/A03) |
+| Rendimiento | Smoke de 20 consultas sobre catálogos cargados, umbral 5 s; sin prueba de carga formal para 10.000 usuarios |
 
 ## Ejecución
 

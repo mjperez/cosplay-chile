@@ -22,16 +22,16 @@ codigo=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$API_URL/api/salu
 cuerpo=$(curl -s --max-time 30 "$API_URL/api/inicio" || true)
 case "$cuerpo" in
   *'"estadisticas"'*) ok "GET /api/inicio → devuelve estadísticas" ;;
-  *'"detail":"Not Found"'*) mal "GET /api/inicio → 404 Not Found (sigue la API anterior)" ;;
+  *'"detail":"Not Found"'*) mal "GET /api/inicio → 404 Not Found (ruta no disponible)" ;;
   *) mal "GET /api/inicio → respuesta inesperada: ${cuerpo:0:80}" ;;
 esac
 
 rutas=$(curl -s --max-time 30 "$API_URL/openapi.json" \
   | python3 -c "import json,sys; print(len(json.load(sys.stdin).get('paths', {})))" 2>/dev/null || echo 0)
 if [ "$rutas" -ge 55 ]; then
-  ok "/openapi.json → $rutas rutas (stack nuevo, ~60)"
+  ok "/openapi.json → $rutas rutas documentadas"
 else
-  mal "/openapi.json → $rutas rutas (stack anterior, 49)"
+  mal "/openapi.json → $rutas rutas documentadas (se esperaban al menos 55)"
 fi
 
 codigo_web=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$WEB_URL/" || echo 000)
@@ -41,6 +41,6 @@ echo
 if [ "$fallos" -eq 0 ]; then
   echo "Resultado: stack integrado desplegado correctamente."
 else
-  echo "Resultado: $fallos comprobación(es) fallida(s). Revisa DIAGNOSTICO_RENDER.md y GUIA_DEMO.md."
+  echo "Resultado: $fallos comprobación(es) fallida(s). Revisa GUIA_DEMO.md."
 fi
 exit "$fallos"
