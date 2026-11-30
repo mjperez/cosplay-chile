@@ -1,0 +1,2635 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Wed, 25 Nov 2026 04:41:04",
+	"created": "2026-11-25T04:41:04.284074595Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "98"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.DELETE",
+			"description": "Percentage of endpoints with method DELETE",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "67"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "28"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.PUT",
+			"description": "Percentage of endpoints with method PUT",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "204"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://host.docker.internal:8000",
+			"@host": "host.docker.internal",
+			"@port": "8000",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-1",
+					"alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
+					"instances":[ 
+						{
+							"id": "439",
+							"uri": "http://host.docker.internal:8000/api/categorias",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/categorias",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "451",
+							"uri": "http://host.docker.internal:8000/api/meta",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/meta",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "551",
+							"uri": "http://host.docker.internal:8000/api/temas/recientes?limite=6",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/temas\/recientes (limite)",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://host.docker.internal:8000/openapi.json",
+							"nodeName": "http:\/\/host.docker.internal:8000\/openapi.json",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "401",
+							"uri": "http://host.docker.internal:8000/api/auth/recuperar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/recuperar ()({email})",
+							"method": "POST",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "17"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 401 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "23",
+							"uri": "http://host.docker.internal:8000/api/favoritos/CONTENIDO/objeto_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/favoritos\/CONTENIDO\/objeto_id",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14418",
+							"uri": "http://host.docker.internal:8000/api/favoritos/CONTENIDO/objeto_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/favoritos\/CONTENIDO\/objeto_id\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://host.docker.internal:8000/api/perfil",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14446",
+							"uri": "http://host.docker.internal:8000/api/perfil/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "1084",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14452",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "63",
+							"uri": "http://host.docker.internal:8000/2416629335065932403",
+							"nodeName": "http:\/\/host.docker.internal:8000\/2416629335065932403",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1087",
+							"uri": "http://host.docker.internal:8000/api",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14456",
+							"uri": "http://host.docker.internal:8000/api/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "64",
+							"uri": "http://host.docker.internal:8000/api/5113283497072084991",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/5113283497072084991",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "16318",
+							"uri": "http://host.docker.internal:8000/api/actuator/health",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1090",
+							"uri": "http://host.docker.internal:8000/api/auth",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14458",
+							"uri": "http://host.docker.internal:8000/api/auth/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "65",
+							"uri": "http://host.docker.internal:8000/api/auth/3029816399671382841",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/3029816399671382841",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "9",
+							"uri": "http://host.docker.internal:8000/api/auth/me",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/me",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14461",
+							"uri": "http://host.docker.internal:8000/api/auth/me/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/me\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "1092",
+							"uri": "http://host.docker.internal:8000/api/busqueda",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/busqueda",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "61",
+							"uri": "http://host.docker.internal:8000/api/busqueda?q=q&tipos=&region=&categoria=&nivel=&limite=8",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/busqueda (categoria,limite,nivel,q,region,tipos)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14463",
+							"uri": "http://host.docker.internal:8000/api/busqueda/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/busqueda\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "66",
+							"uri": "http://host.docker.internal:8000/api/busqueda/3040040628129466098",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/busqueda\/3040040628129466098",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14464",
+							"uri": "http://host.docker.internal:8000/api/busqueda/sugerencias",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/busqueda\/sugerencias",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "62",
+							"uri": "http://host.docker.internal:8000/api/busqueda/sugerencias?q=q",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/busqueda\/sugerencias (q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14466",
+							"uri": "http://host.docker.internal:8000/api/busqueda/sugerencias/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/busqueda\/sugerencias\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://host.docker.internal:8000/api/contenidos?nivel=&categoria=&tipo=&q=&pagina=1&por_pagina=12",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contenidos (categoria,nivel,pagina,por_pagina,q,tipo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "67",
+							"uri": "http://host.docker.internal:8000/api/contenidos/7993792979797182252",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contenidos\/7993792979797182252",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://host.docker.internal:8000/api/contenidos/contenido_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contenidos\/contenido_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14469",
+							"uri": "http://host.docker.internal:8000/api/contenidos/contenido_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contenidos\/contenido_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "68",
+							"uri": "http://host.docker.internal:8000/api/contenidos/contenido_id/4074879589918172150",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contenidos\/contenido_id\/4074879589918172150",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://host.docker.internal:8000/api/contenidos/contenido_id/descargar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contenidos\/contenido_id\/descargar",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14473",
+							"uri": "http://host.docker.internal:8000/api/contenidos/contenido_id/descargar/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contenidos\/contenido_id\/descargar\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://host.docker.internal:8000/api/contenidos/mios",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contenidos\/mios",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14472",
+							"uri": "http://host.docker.internal:8000/api/contenidos/mios/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contenidos\/mios\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "69",
+							"uri": "http://host.docker.internal:8000/api/desafios/369098110132122987",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/desafios\/369098110132122987",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "59",
+							"uri": "http://host.docker.internal:8000/api/desafios/desafio_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/desafios\/desafio_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14475",
+							"uri": "http://host.docker.internal:8000/api/desafios/desafio_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/desafios\/desafio_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "70",
+							"uri": "http://host.docker.internal:8000/api/desafios/desafio_id/2148760566549438825",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/desafios\/desafio_id\/2148760566549438825",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "43",
+							"uri": "http://host.docker.internal:8000/api/directorio?tipo=&region=&especialidad=&tipo_producto=&alcance=&q=&pagina=1&por_pagina=12",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/directorio (alcance,especialidad,pagina,por_pagina,q,region,tipo,tipo_producto)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "71",
+							"uri": "http://host.docker.internal:8000/api/directorio/3512753426401384889",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/directorio\/3512753426401384889",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "47",
+							"uri": "http://host.docker.internal:8000/api/directorio/item_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/directorio\/item_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14477",
+							"uri": "http://host.docker.internal:8000/api/directorio/item_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/directorio\/item_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "72",
+							"uri": "http://host.docker.internal:8000/api/directorio/item_id/7160929341634891794",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/directorio\/item_id\/7160929341634891794",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "44",
+							"uri": "http://host.docker.internal:8000/api/directorio/mapa?tipo=&region=&especialidad=&tipo_producto=",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/directorio\/mapa (especialidad,region,tipo,tipo_producto)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "45",
+							"uri": "http://host.docker.internal:8000/api/directorio/mi-ficha",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/directorio\/mi-ficha",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14479",
+							"uri": "http://host.docker.internal:8000/api/directorio/mi-ficha/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/directorio\/mi-ficha\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "49",
+							"uri": "http://host.docker.internal:8000/api/eventos?region=&tipo=&desde=&hasta=&q=&pagina=1&por_pagina=20",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos (desde,hasta,pagina,por_pagina,q,region,tipo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "73",
+							"uri": "http://host.docker.internal:8000/api/eventos/4694451607280198375",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/4694451607280198375",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "51",
+							"uri": "http://host.docker.internal:8000/api/eventos/evento_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/evento_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14482",
+							"uri": "http://host.docker.internal:8000/api/eventos/evento_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/evento_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "74",
+							"uri": "http://host.docker.internal:8000/api/eventos/evento_id/8113097531123893426",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/evento_id\/8113097531123893426",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1360",
+							"uri": "http://host.docker.internal:8000/api/eventos/sugeridos",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/sugeridos",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14486",
+							"uri": "http://host.docker.internal:8000/api/eventos/sugeridos/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/sugeridos\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "75",
+							"uri": "http://host.docker.internal:8000/api/eventos/sugeridos/521724009895707825",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/sugeridos\/521724009895707825",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "53",
+							"uri": "http://host.docker.internal:8000/api/eventos/sugeridos/mios",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/sugeridos\/mios",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14485",
+							"uri": "http://host.docker.internal:8000/api/eventos/sugeridos/mios/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/sugeridos\/mios\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://host.docker.internal:8000/api/favoritos",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/favoritos",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14490",
+							"uri": "http://host.docker.internal:8000/api/favoritos/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/favoritos\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "76",
+							"uri": "http://host.docker.internal:8000/api/favoritos/6662570749483202570",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/favoritos\/6662570749483202570",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1363",
+							"uri": "http://host.docker.internal:8000/api/favoritos/CONTENIDO",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/favoritos\/CONTENIDO",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14488",
+							"uri": "http://host.docker.internal:8000/api/favoritos/CONTENIDO/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/favoritos\/CONTENIDO\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "77",
+							"uri": "http://host.docker.internal:8000/api/favoritos/CONTENIDO/9131454894059552968",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/favoritos\/CONTENIDO\/9131454894059552968",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://host.docker.internal:8000/api/favoritos/ids",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/favoritos\/ids",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14492",
+							"uri": "http://host.docker.internal:8000/api/favoritos/ids/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/favoritos\/ids\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "78",
+							"uri": "http://host.docker.internal:8000/api/foros/4170652070302261930",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/foros\/4170652070302261930",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1435",
+							"uri": "http://host.docker.internal:8000/api/foros/slug",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/foros\/slug",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14494",
+							"uri": "http://host.docker.internal:8000/api/foros/slug/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/foros\/slug\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "79",
+							"uri": "http://host.docker.internal:8000/api/foros/slug/1135388534224618142",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/foros\/slug\/1135388534224618142",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14495",
+							"uri": "http://host.docker.internal:8000/api/foros/slug/temas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/foros\/slug\/temas",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "55",
+							"uri": "http://host.docker.internal:8000/api/foros/slug/temas?pagina=1&por_pagina=20",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/foros\/slug\/temas (pagina,por_pagina)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1436",
+							"uri": "http://host.docker.internal:8000/api/foros/slug/temas?pagina=http%3A%2F%2Fwww.google.com%2F&por_pagina=20",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/foros\/slug\/temas (pagina,por_pagina)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14496",
+							"uri": "http://host.docker.internal:8000/api/foros/slug/temas/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/foros\/slug\/temas\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1437",
+							"uri": "http://host.docker.internal:8000/api/moderacion",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14498",
+							"uri": "http://host.docker.internal:8000/api/moderacion/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "80",
+							"uri": "http://host.docker.internal:8000/api/moderacion/3135099891485417660",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/3135099891485417660",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14500",
+							"uri": "http://host.docker.internal:8000/api/moderacion/auditoria",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/auditoria",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "42",
+							"uri": "http://host.docker.internal:8000/api/moderacion/auditoria?limite=50",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/auditoria (limite)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14502",
+							"uri": "http://host.docker.internal:8000/api/moderacion/auditoria/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/auditoria\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "1439",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contactos",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contactos",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "38",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contactos?estado=NUEVO",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contactos (estado)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14504",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contactos/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contactos\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "81",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contactos/2336428509326837712",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contactos\/2336428509326837712",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1443",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contactos/contacto_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contactos\/contacto_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14506",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contactos/contacto_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contactos\/contacto_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "82",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contactos/contacto_id/2259170369959187422",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contactos\/contacto_id\/2259170369959187422",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1447",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contenidos",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contenidos",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "27",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contenidos?estado=PENDIENTE",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contenidos (estado)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14511",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contenidos/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contenidos\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "83",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contenidos/4346768502194703792",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contenidos\/4346768502194703792",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1452",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contenidos/contenido_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contenidos\/contenido_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14512",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contenidos/contenido_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contenidos\/contenido_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "84",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contenidos/contenido_id/6028773368602897574",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contenidos\/contenido_id\/6028773368602897574",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1481",
+							"uri": "http://host.docker.internal:8000/api/moderacion/desafios",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/desafios",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "14518",
+							"uri": "http://host.docker.internal:8000/api/moderacion/desafios/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/desafios\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "85",
+							"uri": "http://host.docker.internal:8000/api/moderacion/desafios/4107614653271469860",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/desafios\/4107614653271469860",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1484",
+							"uri": "http://host.docker.internal:8000/api/moderacion/desafios/desafio_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/desafios\/desafio_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14519",
+							"uri": "http://host.docker.internal:8000/api/moderacion/desafios/desafio_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/desafios\/desafio_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "86",
+							"uri": "http://host.docker.internal:8000/api/moderacion/desafios/desafio_id/8188021234023540620",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/desafios\/desafio_id\/8188021234023540620",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "http://host.docker.internal:8000/api/moderacion/eventos",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/eventos",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14522",
+							"uri": "http://host.docker.internal:8000/api/moderacion/eventos/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/eventos\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "87",
+							"uri": "http://host.docker.internal:8000/api/moderacion/eventos/1968663518701083137",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/eventos\/1968663518701083137",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1486",
+							"uri": "http://host.docker.internal:8000/api/moderacion/eventos/evento_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/eventos\/evento_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14523",
+							"uri": "http://host.docker.internal:8000/api/moderacion/eventos/evento_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/eventos\/evento_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "88",
+							"uri": "http://host.docker.internal:8000/api/moderacion/eventos/evento_id/274669438578327909",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/eventos\/evento_id\/274669438578327909",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "1488",
+							"uri": "http://host.docker.internal:8000/api/moderacion/reportes",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/reportes",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "33",
+							"uri": "http://host.docker.internal:8000/api/moderacion/reportes?estado=ABIERTO",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/reportes (estado)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14527",
+							"uri": "http://host.docker.internal:8000/api/moderacion/reportes/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/reportes\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "89",
+							"uri": "http://host.docker.internal:8000/api/moderacion/reportes/1106710931793135723",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/reportes\/1106710931793135723",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1491",
+							"uri": "http://host.docker.internal:8000/api/moderacion/reportes/reporte_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/reportes\/reporte_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14528",
+							"uri": "http://host.docker.internal:8000/api/moderacion/reportes/reporte_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/reportes\/reporte_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "90",
+							"uri": "http://host.docker.internal:8000/api/moderacion/reportes/reporte_id/1942316457822808841",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/reportes\/reporte_id\/1942316457822808841",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "32",
+							"uri": "http://host.docker.internal:8000/api/moderacion/resumen",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/resumen",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14534",
+							"uri": "http://host.docker.internal:8000/api/moderacion/resumen/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/resumen\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "1494",
+							"uri": "http://host.docker.internal:8000/api/moderacion/usuarios",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/usuarios",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "35",
+							"uri": "http://host.docker.internal:8000/api/moderacion/usuarios?q=&estado=",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/usuarios (estado,q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14536",
+							"uri": "http://host.docker.internal:8000/api/moderacion/usuarios/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/usuarios\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "91",
+							"uri": "http://host.docker.internal:8000/api/moderacion/usuarios/190825736637749034",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/usuarios\/190825736637749034",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1499",
+							"uri": "http://host.docker.internal:8000/api/moderacion/usuarios/usuario_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/usuarios\/usuario_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14538",
+							"uri": "http://host.docker.internal:8000/api/moderacion/usuarios/usuario_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/usuarios\/usuario_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "92",
+							"uri": "http://host.docker.internal:8000/api/moderacion/usuarios/usuario_id/7652773781985097078",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/usuarios\/usuario_id\/7652773781985097078",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1503",
+							"uri": "http://host.docker.internal:8000/api/notificaciones",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/notificaciones",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "http://host.docker.internal:8000/api/notificaciones?limite=30",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/notificaciones (limite)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14543",
+							"uri": "http://host.docker.internal:8000/api/notificaciones/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/notificaciones\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "93",
+							"uri": "http://host.docker.internal:8000/api/notificaciones/4454119624378339154",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/notificaciones\/4454119624378339154",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1506",
+							"uri": "http://host.docker.internal:8000/api/notificaciones/notificacion_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/notificaciones\/notificacion_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14544",
+							"uri": "http://host.docker.internal:8000/api/notificaciones/notificacion_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/notificaciones\/notificacion_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "94",
+							"uri": "http://host.docker.internal:8000/api/notificaciones/notificacion_id/3739331326599145683",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/notificaciones\/notificacion_id\/3739331326599145683",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1510",
+							"uri": "http://host.docker.internal:8000/api/perfil",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "14550",
+							"uri": "http://host.docker.internal:8000/api/perfil/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "95",
+							"uri": "http://host.docker.internal:8000/api/perfil/1655199465809090461",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil\/1655199465809090461",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://host.docker.internal:8000/api/perfil/usuario_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil\/usuario_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14552",
+							"uri": "http://host.docker.internal:8000/api/perfil/usuario_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil\/usuario_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "1541",
+							"uri": "http://host.docker.internal:8000/api/temas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/temas",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14553",
+							"uri": "http://host.docker.internal:8000/api/temas/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/temas\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "96",
+							"uri": "http://host.docker.internal:8000/api/temas/3439122223294279075",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/temas\/3439122223294279075",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "1542",
+							"uri": "http://host.docker.internal:8000/api/temas/recientes?limite=http%3A%2F%2Fwww.google.com%2F",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/temas\/recientes (limite)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "57",
+							"uri": "http://host.docker.internal:8000/api/temas/tema_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/temas\/tema_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14555",
+							"uri": "http://host.docker.internal:8000/api/temas/tema_id/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/temas\/tema_id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "97",
+							"uri": "http://host.docker.internal:8000/api/temas/tema_id/3141643752635371208",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/temas\/tema_id\/3141643752635371208",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://host.docker.internal:8000/api/archivos",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/archivos ()(multipart:archivo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14396",
+							"uri": "http://host.docker.internal:8000/api/archivos/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/archivos\/ ()(multipart:archivo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "104",
+							"uri": "http://host.docker.internal:8000/api/auth/login",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/login ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "12778",
+							"uri": "http://host.docker.internal:8000/api/auth/login",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/login ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://host.docker.internal:8000/api/auth/login",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/login ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "14398",
+							"uri": "http://host.docker.internal:8000/api/auth/login/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/login\/ ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "102",
+							"uri": "http://host.docker.internal:8000/api/auth/recuperar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/recuperar ()({email})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "161",
+							"uri": "http://host.docker.internal:8000/api/auth/registro",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/registro ()({nombre,email,password,tipo_perfil,region,perfil_publico,acepta_privacidad})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://host.docker.internal:8000/api/auth/registro",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/registro ()({nombre,email,password,tipo_perfil,region,perfil_publico,acepta_privacidad})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14400",
+							"uri": "http://host.docker.internal:8000/api/auth/registro/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/registro\/ ()({nombre,email,password,tipo_perfil,region,perfil_publico,acepta_privacidad})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://host.docker.internal:8000/api/auth/restablecer",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/restablecer ()({token,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14407",
+							"uri": "http://host.docker.internal:8000/api/auth/restablecer/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/restablecer\/ ()({token,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://host.docker.internal:8000/api/contacto",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contacto ()({nombre,email,tipo,asunto,mensaje})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "14406",
+							"uri": "http://host.docker.internal:8000/api/contacto/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contacto\/ ()({nombre,email,tipo,asunto,mensaje})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "16",
+							"uri": "http://host.docker.internal:8000/api/contenidos",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contenidos ()({tipo,titulo,descripcion,cuerpo,nivel,categoria_id,imagen_url,imagen_alt,video_url,pasos:[],materiales:[],entrevistado,preguntas:[],respuestas:[],enlaces:[]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14402",
+							"uri": "http://host.docker.internal:8000/api/contenidos/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/contenidos\/ ()({tipo,titulo,descripcion,cuerpo,nivel,categoria_id,imagen_url,imagen_alt,video_url,pasos:[],materiales:[],entrevistado,preguntas:[],respuestas:[],enlaces:[]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "60",
+							"uri": "http://host.docker.internal:8000/api/desafios/desafio_id/participar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/desafios\/desafio_id\/participar ()({imagen_url,imagen_alt,credito_fotografo,credito_cosplayer,titulo,descripcion})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14408",
+							"uri": "http://host.docker.internal:8000/api/desafios/desafio_id/participar/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/desafios\/desafio_id\/participar\/ ()({imagen_url,imagen_alt,credito_fotografo,credito_cosplayer,titulo,descripcion})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "48",
+							"uri": "http://host.docker.internal:8000/api/directorio/item_id/resenas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/directorio\/item_id\/resenas ()({calificacion,comentario})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14414",
+							"uri": "http://host.docker.internal:8000/api/directorio/item_id/resenas/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/directorio\/item_id\/resenas\/ ()({calificacion,comentario})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "52",
+							"uri": "http://host.docker.internal:8000/api/eventos/evento_id/asistir",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/evento_id\/asistir",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14416",
+							"uri": "http://host.docker.internal:8000/api/eventos/evento_id/asistir/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/evento_id\/asistir\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "50",
+							"uri": "http://host.docker.internal:8000/api/eventos/sugerir",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/sugerir ()({nombre,descripcion,tipo,fecha_inicio,fecha_fin,lugar,comuna,region,enlace_oficial,imagen_url,imagen_alt})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14415",
+							"uri": "http://host.docker.internal:8000/api/eventos/sugerir/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/eventos\/sugerir\/ ()({nombre,descripcion,tipo,fecha_inicio,fecha_fin,lugar,comuna,region,enlace_oficial,imagen_url,imagen_alt})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://host.docker.internal:8000/api/favoritos",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/favoritos ()({tipo,objeto_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14423",
+							"uri": "http://host.docker.internal:8000/api/favoritos/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/favoritos\/ ()({tipo,objeto_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "56",
+							"uri": "http://host.docker.internal:8000/api/foros/slug/temas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/foros\/slug\/temas ()({imagen_url,imagen_alt,credito_fotografo,credito_cosplayer,titulo,contenido})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14424",
+							"uri": "http://host.docker.internal:8000/api/foros/slug/temas/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/foros\/slug\/temas\/ ()({imagen_url,imagen_alt,credito_fotografo,credito_cosplayer,titulo,contenido})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "39",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contactos/contacto_id/atender",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contactos\/contacto_id\/atender",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14421",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contactos/contacto_id/atender/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contactos\/contacto_id\/atender\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contenidos/contenido_id/publicar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contenidos\/contenido_id\/publicar",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14426",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contenidos/contenido_id/publicar/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contenidos\/contenido_id\/publicar\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contenidos/contenido_id/rechazar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contenidos\/contenido_id\/rechazar ()({motivo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14428",
+							"uri": "http://host.docker.internal:8000/api/moderacion/contenidos/contenido_id/rechazar/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/contenidos\/contenido_id\/rechazar\/ ()({motivo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "40",
+							"uri": "http://host.docker.internal:8000/api/moderacion/desafios",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/desafios ()({titulo,descripcion,mes,anio})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14431",
+							"uri": "http://host.docker.internal:8000/api/moderacion/desafios/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/desafios\/ ()({titulo,descripcion,mes,anio})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "41",
+							"uri": "http://host.docker.internal:8000/api/moderacion/desafios/desafio_id/ganador",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/desafios\/desafio_id\/ganador ()({participacion_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14432",
+							"uri": "http://host.docker.internal:8000/api/moderacion/desafios/desafio_id/ganador/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/desafios\/desafio_id\/ganador\/ ()({participacion_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "31",
+							"uri": "http://host.docker.internal:8000/api/moderacion/eventos/evento_id/aprobar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/eventos\/evento_id\/aprobar",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14434",
+							"uri": "http://host.docker.internal:8000/api/moderacion/eventos/evento_id/aprobar/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/eventos\/evento_id\/aprobar\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "34",
+							"uri": "http://host.docker.internal:8000/api/moderacion/reportes/reporte_id/resolver",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/reportes\/reporte_id\/resolver ()({accion,resolucion})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14439",
+							"uri": "http://host.docker.internal:8000/api/moderacion/reportes/reporte_id/resolver/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/reportes\/reporte_id\/resolver\/ ()({accion,resolucion})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "37",
+							"uri": "http://host.docker.internal:8000/api/moderacion/usuarios/usuario_id/reactivar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/usuarios\/usuario_id\/reactivar",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14436",
+							"uri": "http://host.docker.internal:8000/api/moderacion/usuarios/usuario_id/reactivar/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/usuarios\/usuario_id\/reactivar\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "36",
+							"uri": "http://host.docker.internal:8000/api/moderacion/usuarios/usuario_id/suspender",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/usuarios\/usuario_id\/suspender ()({motivo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14440",
+							"uri": "http://host.docker.internal:8000/api/moderacion/usuarios/usuario_id/suspender/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/moderacion\/usuarios\/usuario_id\/suspender\/ ()({motivo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "25",
+							"uri": "http://host.docker.internal:8000/api/notificaciones/leer-todas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/notificaciones\/leer-todas",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14442",
+							"uri": "http://host.docker.internal:8000/api/notificaciones/leer-todas/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/notificaciones\/leer-todas\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
+							"uri": "http://host.docker.internal:8000/api/notificaciones/notificacion_id/leer",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/notificaciones\/notificacion_id\/leer",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14448",
+							"uri": "http://host.docker.internal:8000/api/notificaciones/notificacion_id/leer/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/notificaciones\/notificacion_id\/leer\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "54",
+							"uri": "http://host.docker.internal:8000/api/reportes",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/reportes ()({tipo_objeto,objeto_id,motivo,detalle})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14455",
+							"uri": "http://host.docker.internal:8000/api/reportes/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/reportes\/ ()({tipo_objeto,objeto_id,motivo,detalle})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "58",
+							"uri": "http://host.docker.internal:8000/api/temas/tema_id/respuestas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/temas\/tema_id\/respuestas ()({contenido})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14454",
+							"uri": "http://host.docker.internal:8000/api/temas/tema_id/respuestas/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/temas\/tema_id\/respuestas\/ ()({contenido})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "10750",
+							"uri": "http://host.docker.internal:8000/computeMetadata/v1/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/computeMetadata\/v1\/ ()(multipart:archivo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "10745",
+							"uri": "http://host.docker.internal:8000/latest/meta-data/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/latest\/meta-data\/ ()(multipart:archivo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "10773",
+							"uri": "http://host.docker.internal:8000/metadata/instance",
+							"nodeName": "http:\/\/host.docker.internal:8000\/metadata\/instance ()(multipart:archivo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "10775",
+							"uri": "http://host.docker.internal:8000/metadata/v1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/metadata\/v1 ()(multipart:archivo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "10755",
+							"uri": "http://host.docker.internal:8000/opc/v1/instance/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/opc\/v1\/instance\/ ()(multipart:archivo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "10761",
+							"uri": "http://host.docker.internal:8000/opc/v2/instance/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/opc\/v2\/instance\/ ()(multipart:archivo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "10778",
+							"uri": "http://host.docker.internal:8000/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/host.docker.internal:8000\/openstack\/latest\/meta_data.json ()(multipart:archivo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "46",
+							"uri": "http://host.docker.internal:8000/api/directorio/mi-ficha",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/directorio\/mi-ficha ()({nombre,descripcion,region,comuna,direccion,contacto,sitio_web,servicios:[],especialidades:[],precio_desde,precio_hasta,portafolio:[{url,alt}],tipos_producto:[],alcance,tienda_fisica})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14413",
+							"uri": "http://host.docker.internal:8000/api/directorio/mi-ficha/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/directorio\/mi-ficha\/ ()({nombre,descripcion,region,comuna,direccion,contacto,sitio_web,servicios:[],especialidades:[],precio_desde,precio_hasta,portafolio:[{url,alt}],tipos_producto:[],alcance,tienda_fisica})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://host.docker.internal:8000/api/perfil",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil ()({nombre,tipo_perfil,biografia,region,redes_sociales:[{red,url}],portafolio:[{url,alt}],especialidad,disponibilidad,avatar_url,perfil_publico})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14447",
+							"uri": "http://host.docker.internal:8000/api/perfil/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil\/ ()({nombre,tipo_perfil,biografia,region,redes_sociales:[{red,url}],portafolio:[{url,alt}],especialidad,disponibilidad,avatar_url,perfil_publico})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						}
+					],
+					"count": "202",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "29"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "406",
+							"uri": "http://host.docker.internal:8000/api/auth/registro",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/registro ()({nombre,email,password,tipo_perfil,region,perfil_publico,acepta_privacidad})",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=password"
+						},
+						{
+							"id": "403",
+							"uri": "http://host.docker.internal:8000/api/auth/login",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/login ()({email,password})",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=password"
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=email</p><p>userValue=zaproxy@example.com</p><p>passwordParam=password</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "3"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "407",
+							"uri": "http://host.docker.internal:8000/api/perfil/usuario_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil\/usuario_id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "400",
+							"uri": "http://host.docker.internal:8000/api/archivos",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/archivos ()(multipart:archivo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "410",
+							"uri": "http://host.docker.internal:8000/api/auth/login",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/login ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "398",
+							"uri": "http://host.docker.internal:8000/api/auth/recuperar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/recuperar ()({email})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "202",
+							"otherinfo": ""
+						},
+						{
+							"id": "412",
+							"uri": "http://host.docker.internal:8000/api/auth/registro",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/registro ()({nombre,email,password,tipo_perfil,region,perfil_publico,acepta_privacidad})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "90005",
+					"alertRef": "90005-3",
+					"alert": "Sec-Fetch-Dest Header is Missing",
+					"name": "Sec-Fetch-Dest Header is Missing",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Specifies how and where the data would be used. For instance, if the value is audio, then the requested resource must be audio data and not any other type of resource.</p>",
+					"instances":[ 
+						{
+							"id": "450",
+							"uri": "http://host.docker.internal:8000/api/perfil/usuario_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil\/usuario_id",
+							"method": "GET",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "http://host.docker.internal:8000/openapi.json",
+							"nodeName": "http:\/\/host.docker.internal:8000\/openapi.json",
+							"method": "GET",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "422",
+							"uri": "http://host.docker.internal:8000/api/archivos",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/archivos ()(multipart:archivo)",
+							"method": "POST",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "428",
+							"uri": "http://host.docker.internal:8000/api/auth/recuperar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/recuperar ()({email})",
+							"method": "POST",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "440",
+							"uri": "http://host.docker.internal:8000/api/auth/registro",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/registro ()({nombre,email,password,tipo_perfil,region,perfil_publico,acepta_privacidad})",
+							"method": "POST",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that Sec-Fetch-Dest header is included in request headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Dest</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "90005",
+					"alertRef": "90005-2",
+					"alert": "Sec-Fetch-Mode Header is Missing",
+					"name": "Sec-Fetch-Mode Header is Missing",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Allows to differentiate between requests for navigating between HTML pages and requests for loading resources like images, audio etc.</p>",
+					"instances":[ 
+						{
+							"id": "447",
+							"uri": "http://host.docker.internal:8000/api/perfil/usuario_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil\/usuario_id",
+							"method": "GET",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://host.docker.internal:8000/openapi.json",
+							"nodeName": "http:\/\/host.docker.internal:8000\/openapi.json",
+							"method": "GET",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "420",
+							"uri": "http://host.docker.internal:8000/api/archivos",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/archivos ()(multipart:archivo)",
+							"method": "POST",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "427",
+							"uri": "http://host.docker.internal:8000/api/auth/recuperar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/recuperar ()({email})",
+							"method": "POST",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "438",
+							"uri": "http://host.docker.internal:8000/api/auth/registro",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/registro ()({nombre,email,password,tipo_perfil,region,perfil_publico,acepta_privacidad})",
+							"method": "POST",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that Sec-Fetch-Mode header is included in request headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Mode</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "90005",
+					"alertRef": "90005-1",
+					"alert": "Sec-Fetch-Site Header is Missing",
+					"name": "Sec-Fetch-Site Header is Missing",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Specifies the relationship between request initiator's origin and target's origin.</p>",
+					"instances":[ 
+						{
+							"id": "418",
+							"uri": "http://host.docker.internal:8000/api/perfil/usuario_id",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil\/usuario_id",
+							"method": "GET",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://host.docker.internal:8000/openapi.json",
+							"nodeName": "http:\/\/host.docker.internal:8000\/openapi.json",
+							"method": "GET",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "405",
+							"uri": "http://host.docker.internal:8000/api/archivos",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/archivos ()(multipart:archivo)",
+							"method": "POST",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "411",
+							"uri": "http://host.docker.internal:8000/api/auth/recuperar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/recuperar ()({email})",
+							"method": "POST",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "414",
+							"uri": "http://host.docker.internal:8000/api/auth/registro",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/registro ()({nombre,email,password,tipo_perfil,region,perfil_publico,acepta_privacidad})",
+							"method": "POST",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that Sec-Fetch-Site header is included in request headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "90005",
+					"alertRef": "90005-4",
+					"alert": "Sec-Fetch-User Header is Missing",
+					"name": "Sec-Fetch-User Header is Missing",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Specifies if a navigation request was initiated by a user.</p>",
+					"instances":[ 
+						{
+							"id": "459",
+							"uri": "http://host.docker.internal:8000/api/perfil",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/perfil",
+							"method": "DELETE",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://host.docker.internal:8000/openapi.json",
+							"nodeName": "http:\/\/host.docker.internal:8000\/openapi.json",
+							"method": "GET",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "465",
+							"uri": "http://host.docker.internal:8000/api/auth/login",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/login ()({email,password})",
+							"method": "POST",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "430",
+							"uri": "http://host.docker.internal:8000/api/auth/recuperar",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/recuperar ()({email})",
+							"method": "POST",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "454",
+							"uri": "http://host.docker.internal:8000/api/auth/registro",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/registro ()({nombre,email,password,tipo_perfil,region,perfil_publico,acepta_privacidad})",
+							"method": "POST",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that Sec-Fetch-User header is included in user initiated requests.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-User</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "11"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-3",
+					"alert": "Storable and Cacheable Content",
+					"name": "Storable and Cacheable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
+					"instances":[ 
+						{
+							"id": "415",
+							"uri": "http://host.docker.internal:8000/api/categorias",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/categorias",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "443",
+							"uri": "http://host.docker.internal:8000/api/meta",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/meta",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "0",
+							"uri": "http://host.docker.internal:8000/openapi.json",
+							"nodeName": "http:\/\/host.docker.internal:8000\/openapi.json",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
+					"otherinfo": "<p>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "17"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}
